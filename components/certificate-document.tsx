@@ -43,7 +43,7 @@ type CertificateDocumentProps = {
   preview?: boolean;
 };
 
-function Iso9001Certificate({ data, template, settings, isFinal, qrCode, preview }: CertificateDocumentProps) {
+function OrnamentalCertificate({ data, template, settings, isFinal, qrCode, preview }: CertificateDocumentProps) {
   const assetVersion = encodeURIComponent(template.updated_at);
   const dense = data.company_name.length + data.address.length + data.scope.length > 450;
   return <><article className={`final-certificate certificate-designed iso9001-certificate${dense ? " iso9001-certificate-dense" : ""}`} aria-label={`${template.standard_label} certificate`}>
@@ -85,7 +85,7 @@ function Iso9001Certificate({ data, template, settings, isFinal, qrCode, preview
 }
 
 export function CertificateDocument({ data, template, settings, isFinal, qrCode, preview = false }: CertificateDocumentProps) {
-  if (template.standard_code === "9001") return <Iso9001Certificate data={data} template={template} settings={settings} isFinal={isFinal} qrCode={qrCode} preview={preview} />;
+  if (template.standard_code === "9001" || template.standard_code === "HALAL") return <OrnamentalCertificate data={data} template={template} settings={settings} isFinal={isFinal} qrCode={qrCode} preview={preview} />;
   const style = {
     "--template-primary": template.primary_color,
     "--template-accent": template.accent_color,
