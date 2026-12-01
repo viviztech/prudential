@@ -43,7 +43,7 @@ Admins configure each standard at `/admin/templates`. A template controls its st
 
 Admins can add a new standard at `/admin/templates/new` with a unique code and certificate number prefix. The app creates its editable design template at the same time. New standards appear in certificate creation, records, printing, and verification. Changing a template's standard name also updates the certificate selection and record name.
 
-The organization logo and authorized signature are shared across standards and can be uploaded at `/admin/settings`. Artwork is stored in PostgreSQL. Printed certificates are composed from HTML and CSS without a background image. Drafts show a watermark; the signature and verification QR code appear after final copy print.
+The organization logo and authorized signature are shared across standards and can be uploaded at `/admin/settings`. Artwork is stored in PostgreSQL. Printed certificates are composed from HTML and CSS; ISO 9001 also uses a decorative SVG background. Drafts show a watermark; the signature and verification QR code appear after final copy print.
 
 The template preview and each draft certificate preview include an A4 PDF download. Draft downloads retain their watermark and do not include a signature or verification QR code.
 
