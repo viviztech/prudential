@@ -304,6 +304,24 @@ export async function ensureDatabase() {
   }
 }
 
+// Keep this separate from the public certification catalogue: adding the
+// certificate template does not change the public enquiry form. Existing
+// standards and template edits always take precedence over these defaults.
+export async function seedHalalCertificateTemplate() {
+  await database.batch([
+    database.prepare(`INSERT INTO certifications (name, code, certificate_prefix, active)
+      VALUES ('HALAL', 'HALAL', 'PASHAL', 1) ON CONFLICT (code) DO NOTHING`),
+    database.prepare(`INSERT INTO certificate_templates
+      (standard_code, standard_label, heading, opening_text, conformity_text, scope_heading,
+       clarification_text, footer_text, primary_color, accent_color, updated_at)
+      VALUES ('HALAL', 'HALAL', 'Certificate of Registration', 'This is to certify that',
+        'has been assessed for HALAL certification for the scope stated below', 'Scope of certification',
+        'Further clarification of this certificate and its scope may be obtained from the certified organization.',
+        'This certificate remains the property of Prudential ISO and is subject to certification terms and conditions.',
+        '#12062e', '#cb9a5b', ?) ON CONFLICT (standard_code) DO NOTHING`).bind(new Date().toISOString()),
+  ]);
+}
+
 async function initializeDatabase() {
   await database.batch(schemaStatements.map((sql) => database.prepare(sql)));
   for (const column of ["application_checked", "legal_checked", "continuity_checked", "documentation_checked"]) {
@@ -334,6 +352,7 @@ async function initializeDatabase() {
        ?, ?, ?)
      ON CONFLICT (standard_code) DO NOTHING`,
   ).bind(code, name, ...(TEMPLATE_COLORS[code] ?? TEMPLATE_COLORS["9001"]), new Date().toISOString())));
+  await seedHalalCertificateTemplate();
   await database.prepare(`UPDATE certificate_templates
     SET primary_color = '#3b54a5', accent_color = '#cb131e'
     WHERE standard_code = '9001' AND primary_color = '#123547' AND accent_color = '#08766f'`).run();
