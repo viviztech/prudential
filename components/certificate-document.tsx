@@ -51,14 +51,14 @@ function Iso9001Certificate({ data, template, settings, isFinal, qrCode, preview
     {!isFinal ? <div className="draft-watermark">{preview ? "PREVIEW" : "DRAFT"}</div> : null}
 
     <main className="iso9001-main">
-      <h1>{template.heading}</h1>
-      <p className="iso9001-intro">{template.opening_text}</p>
-      <h2>{data.company_name}</h2>
-      <address>{data.address}</address>
-      <p className="iso9001-intro">{template.conformity_text}</p>
-      <h3>{template.standard_label}</h3>
-      <section className="iso9001-scope"><span>{template.scope_heading}</span><p>{data.scope}</p></section>
-      <p className="iso9001-clarification">{template.clarification_text}</p>
+      <h1 dir="auto">{template.heading}</h1>
+      <p dir="auto" className="iso9001-intro">{template.opening_text}</p>
+      <h2 dir="auto">{data.company_name}</h2>
+      <address dir="auto">{data.address}</address>
+      <p dir="auto" className="iso9001-intro">{template.conformity_text}</p>
+      <h3 dir="auto">{template.standard_label}</h3>
+      <section className="iso9001-scope"><span dir="auto">{template.scope_heading}</span><p dir="auto">{data.scope}</p></section>
+      <p dir="auto" className="iso9001-clarification">{template.clarification_text}</p>
       <div className="iso9001-number"><span>Certificate number</span><strong>{data.certificate_number ?? "Assigned after final copy print"}</strong></div>
       <dl className="iso9001-dates">
         <div><dt>Issued on</dt><dd>{showDate(data.issue_date)}</dd></div>
@@ -80,7 +80,7 @@ function Iso9001Certificate({ data, template, settings, isFinal, qrCode, preview
       {template.accreditation_logo_key ? <img className="iso9001-accreditation" src={`/api/certificate-templates/${encodeURIComponent(template.standard_code)}/assets/accreditation?v=${assetVersion}`} alt="Accreditation logo" /> : null}
     </aside>
 
-    <footer className="iso9001-footer"><strong>PRUDENTIAL ASSESSMENT SERVICES LLP</strong><span>{settings.office_address}</span><p>{template.footer_text}</p></footer>
+    <footer className="iso9001-footer"><strong dir="auto">PRUDENTIAL ASSESSMENT SERVICES LLP</strong><span dir="auto">{settings.office_address}</span><p dir="auto">{template.footer_text}</p></footer>
   </article><CertificateOverflowWarning /></>;
 }
 
