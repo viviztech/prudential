@@ -54,7 +54,7 @@ export default async function CertificateTemplatePage({ params, searchParams }: 
               <Field label="Primary color"><Input type="color" name="primaryColor" defaultValue={template.primary_color} required /></Field>
               <Field label="Accent color"><Input type="color" name="accentColor" defaultValue={template.accent_color} required /></Field>
             </div>
-            {template.standard_code === "9001" || template.standard_code === "HALAL" || template.standard_code === "7101" ? <p className="text-sm text-[#607880]">This design uses fixed navy and gold; these color settings do not change its appearance.</p> : null}
+            <p className="text-sm text-[#607880]">The certificate design uses fixed navy and gold; these color settings do not change its appearance.</p>
             <Button className="w-fit" type="submit">Save template</Button>
           </form>
         </CardContent></Card>

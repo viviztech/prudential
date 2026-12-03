@@ -30,6 +30,7 @@ export default async function NewStandardTemplatePage({ searchParams }: Props) {
           <Field label="Primary color"><Input type="color" name="primaryColor" defaultValue="#3b54a5" required /></Field>
           <Field label="Accent color"><Input type="color" name="accentColor" defaultValue="#cb131e" required /></Field>
         </div>
+        <p className="m-0 text-sm leading-6 text-[#607880]">The certificate design uses fixed navy and gold; these color settings do not change its appearance.</p>
         <Button className="w-fit" type="submit">Create standard and template</Button>
       </form>
     </CardContent></Card>

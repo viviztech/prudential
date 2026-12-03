@@ -39,11 +39,11 @@ Earlier PASQM series retain their numbers and do not override this continuation 
 
 ## Certificate design templates
 
-Admins configure each standard at `/admin/templates`. A template controls its standard name, heading, opening and conformity wording, scope label, clarification and footer, primary and accent colors, standard logo, and accreditation mark. The certificate preview uses sample company data; printed certificates use the company, scope, number, and dates from the actual record.
+Admins configure each standard at `/admin/templates`. A template controls its standard name, heading, opening and conformity wording, scope label, clarification and footer, standard logo, and accreditation mark. Certificates use a shared navy-and-gold design; saved primary and accent colors do not change its appearance. The certificate preview uses sample company data; printed certificates use the company, scope, number, and dates from the actual record.
 
 Admins can add a new standard at `/admin/templates/new` with a unique code and certificate number prefix. The app creates its editable design template at the same time. New standards appear in certificate creation, records, printing, and verification. Changing a template's standard name also updates the certificate selection and record name.
 
-The organization logo and authorized signature are shared across standards and can be uploaded at `/admin/settings`. Artwork is stored in PostgreSQL. Printed certificates are composed from HTML and CSS; ISO 9001 also uses a decorative SVG background. Drafts show a watermark; the signature and verification QR code appear after final copy print.
+The organization logo and authorized signature are shared across standards and can be uploaded at `/admin/settings`. Artwork is stored in PostgreSQL. Printed certificates use a shared HTML and CSS layout with a decorative SVG background. Drafts show a watermark; the signature and verification QR code appear after final copy print.
 
 The template preview and each draft certificate preview include an A4 PDF download. Draft downloads retain their watermark and do not include a signature or verification QR code.
 
