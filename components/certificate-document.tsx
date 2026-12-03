@@ -85,7 +85,7 @@ function OrnamentalCertificate({ data, template, settings, isFinal, qrCode, prev
 }
 
 export function CertificateDocument({ data, template, settings, isFinal, qrCode, preview = false }: CertificateDocumentProps) {
-  if (template.standard_code === "9001" || template.standard_code === "HALAL") return <OrnamentalCertificate data={data} template={template} settings={settings} isFinal={isFinal} qrCode={qrCode} preview={preview} />;
+  if (template.standard_code === "9001" || template.standard_code === "HALAL" || template.standard_code === "7101") return <OrnamentalCertificate data={data} template={template} settings={settings} isFinal={isFinal} qrCode={qrCode} preview={preview} />;
   const style = {
     "--template-primary": template.primary_color,
     "--template-accent": template.accent_color,

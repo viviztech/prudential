@@ -322,6 +322,26 @@ export async function seedHalalCertificateTemplate() {
   ]);
 }
 
+// As with HALAL, this template is available to the certificate workflow without
+// modifying the public enquiry catalogue or replacing an administrator's edits.
+export async function seedHqmsCertificateTemplate() {
+  await database.batch([
+    database.prepare(`INSERT INTO certifications (name, code, certificate_prefix, active)
+      VALUES ('Healthcare Quality Management System (HQMS) - ISO 7101:2023', '7101', 'PASHQ', 1)
+      ON CONFLICT (code) DO NOTHING`),
+    database.prepare(`INSERT INTO certificate_templates
+      (standard_code, standard_label, heading, opening_text, conformity_text, scope_heading,
+       clarification_text, footer_text, primary_color, accent_color, updated_at)
+      VALUES ('7101', 'ISO 7101:2023', 'Certificate of Registration',
+        'This is to certify that the management system of',
+        'has been assessed and found to conform to the requirements of the Healthcare Quality Management System (HQMS) standard',
+        'Scope of certification',
+        'Further clarification of this certificate and its scope may be obtained from the certified organization.',
+        'This certificate remains the property of Prudential ISO and is subject to certification terms and conditions.',
+        '#12062e', '#cb9a5b', ?) ON CONFLICT (standard_code) DO NOTHING`).bind(new Date().toISOString()),
+  ]);
+}
+
 async function initializeDatabase() {
   await database.batch(schemaStatements.map((sql) => database.prepare(sql)));
   for (const column of ["application_checked", "legal_checked", "continuity_checked", "documentation_checked"]) {
@@ -353,6 +373,7 @@ async function initializeDatabase() {
      ON CONFLICT (standard_code) DO NOTHING`,
   ).bind(code, name, ...(TEMPLATE_COLORS[code] ?? TEMPLATE_COLORS["9001"]), new Date().toISOString())));
   await seedHalalCertificateTemplate();
+  await seedHqmsCertificateTemplate();
   await database.prepare(`UPDATE certificate_templates
     SET primary_color = '#3b54a5', accent_color = '#cb131e'
     WHERE standard_code = '9001' AND primary_color = '#123547' AND accent_color = '#08766f'`).run();
