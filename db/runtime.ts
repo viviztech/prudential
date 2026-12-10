@@ -342,6 +342,25 @@ export async function seedHqmsCertificateTemplate() {
   ]);
 }
 
+// Keep FSSC 22000 separate from ISO 22000 and from the public catalogue.
+export async function seedFsscCertificateTemplate() {
+  await database.batch([
+    database.prepare(`INSERT INTO certifications (name, code, certificate_prefix, active)
+      VALUES ('FSSC 22000', 'FSSC22000', 'PASFSSC', 1)
+      ON CONFLICT (code) DO NOTHING`),
+    database.prepare(`INSERT INTO certificate_templates
+      (standard_code, standard_label, heading, opening_text, conformity_text, scope_heading,
+       clarification_text, footer_text, primary_color, accent_color, updated_at)
+      VALUES ('FSSC22000', 'FSSC 22000', 'Certificate of Registration',
+        'This is to certify that the management system of',
+        'has been assessed and found to conform to the requirements of',
+        'Scope of certification',
+        'Further clarification of this certificate and its scope may be obtained from the certified organization.',
+        'This certificate remains the property of Prudential ISO and is subject to certification terms and conditions.',
+        '#12062e', '#cb9a5b', ?) ON CONFLICT (standard_code) DO NOTHING`).bind(new Date().toISOString()),
+  ]);
+}
+
 async function initializeDatabase() {
   await database.batch(schemaStatements.map((sql) => database.prepare(sql)));
   for (const column of ["application_checked", "legal_checked", "continuity_checked", "documentation_checked"]) {
@@ -374,6 +393,7 @@ async function initializeDatabase() {
   ).bind(code, name, ...(TEMPLATE_COLORS[code] ?? TEMPLATE_COLORS["9001"]), new Date().toISOString())));
   await seedHalalCertificateTemplate();
   await seedHqmsCertificateTemplate();
+  await seedFsscCertificateTemplate();
   await database.prepare(`UPDATE certificate_templates
     SET primary_color = '#3b54a5', accent_color = '#cb131e'
     WHERE standard_code = '9001' AND primary_color = '#123547' AND accent_color = '#08766f'`).run();
